@@ -1,0 +1,18 @@
+# 本地审阅素材及可含个人信息的验证产物，核权前不得提交
+/main.tex
+/main.pdf
+/QDUDissertation.cls
+/figures/image1.png
+/audit-local/
+/build-main/
+/build-spine/
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.xdv
+*.bak
+*.sav

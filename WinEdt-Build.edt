@@ -1,0 +1,5 @@
+// -*- ASCII:EDT -*-
+// Open main.tex, set it as Main File, then execute this macro.
+SaveAll(0,0,1,0,0);
+Run('cmd.exe /d /c ""%P\build.bat" --no-pause"','%P',0,0,'QDU Single Main XeLaTeX Build',1,1);
+End;

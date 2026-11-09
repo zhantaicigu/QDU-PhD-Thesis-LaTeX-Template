@@ -1,0 +1,356 @@
+﻿% !Mode:: "TeX:UTF-8"
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% 论文正文唯一编辑入口；UTF-8 with BOM；XeLaTeX / TeX Live 2020。
+% 基础格式由 QDUDissertation.cls 提供；公式下间距在导言区统一覆盖。
+% 双击 build.bat 或在 WinEdt 执行 WinEdt-Build.edt。
+% 书脊只读取下方基本信息，不加载论文类或论文主体。
+\ifdefined\QDUspineMetadataOnly
+\else
+\documentclass[forprint]{QDUDissertation}
+\fi
+% ==================== 论文基本信息（统一在此编辑） ====================
+% BEGIN MERGED: content/metadata.tex
+% !Mode:: "TeX:UTF-8"
+% 以下均为待填写字段，提交日期不得早于答辩日期。
+\renewcommand{\qdutitle}{中文题目}
+\renewcommand{\qdutitleen}{英文题目}
+\renewcommand{\qduauthor}{姓名}
+\renewcommand{\qdustudentid}{202100}
+\renewcommand{\qdusupervisor}{王阳老师\quad 教授}
+\renewcommand{\qducosupervisor}{阳老师\quad 教授} % 无合作导师时保留空白签栏
+\renewcommand{\qdumajor}{系统科学}
+\renewcommand{\qdudirection}{xxxx}
+\renewcommand{\qduschool}{青岛大学}
+\renewcommand{\qduclc}{TP273}
+\renewcommand{\qduudc}{681.5}
+\renewcommand{\qdusecurity}{公开}
+\renewcommand{\qdudate}{2030年1月1日}
+% END MERGED: content/metadata.tex
+\ifdefined\QDUspineMetadataOnly
+  \expandafter\endinput
+\fi
+% 以下为论文主体；书脊读取基本信息后已经返回。
+\newif\ifQDUabbreviations
+\QDUabbreviationstrue % 前置缩略词与符号对照表；默认启用。
+\newif\ifQDUindex
+\QDUindexfalse % 改为 true 可启用索引。
+% Word original contains a footnote and URLs; both stay editable here.
+\usepackage{xurl}
+
+% Formal integration: minimal mathematical environments; school class unchanged.
+\usepackage{placeins}
+\usepackage{needspace}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{lemma}{引理}[chapter]
+\newtheorem{definition}{定义}[chapter]
+\newtheorem{assumption}{假设}[chapter]
+\newtheorem{corollary}{推论}[chapter]
+\newtheorem{remark}{注}[chapter]
+\newtheorem{example}{例}[chapter]
+\newtheorem{proposition}{命题}[chapter]
+\renewcommand{\proofname}{证明}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newsavebox{\thesisMathBox}
+\newcommand{\fitmath}[1]{\begingroup\sbox{\thesisMathBox}{$\displaystyle #1$}\ifdim\wd\thesisMathBox>.92\linewidth\resizebox{.92\linewidth}{!}{\usebox{\thesisMathBox}}\else\usebox{\thesisMathBox}\fi\endgroup}
+
+\newcommand{\fitbox}[1]{\begingroup\sbox{\thesisMathBox}{#1}\ifdim\wd\thesisMathBox>\linewidth\resizebox{\linewidth}{!}{\usebox{\thesisMathBox}}\else\usebox{\thesisMathBox}\fi\endgroup}
+
+% 2026-10-24: front lists, original conceptual diagrams and balanced displays.
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\AtBeginDocument{%
+  \setlength{\belowdisplayskip}{8.45bp}% class above remains 8.45bp
+  \setlength{\belowdisplayshortskip}{8.45bp}% class short above remains 8.45bp
+}
+
+\begin{document}
+\pagestyle{empty}
+\makeqducover
+% ==================== 独创性声明与授权声明 ====================
+% BEGIN MERGED: content/declaration.tex
+\clearpage\thispagestyle{empty}
+\begingroup
+\songti\fontsize{14bp}{22bp}\selectfont\setlength{\parindent}{31bp}
+\vspace*{1bp}
+\qdudeclarationtitle{学位论文独创性声明}
+本人声明，所呈交的学位论文系本人在导师指导下独立完成的研究成果。文中依法引用他人的成果，均已做出明确标注或得到许可。论文内容未包含法律意义上已属于他人的任何形式的研究成果，也不包含本人已用于其他学位申请的论文或成果。
+
+本人如违反上述声明，愿意承担由此引发的一切责任和后果。
+
+\qduoriginalsignature
+\par\vspace{37bp}
+\qdudeclarationtitle{学位论文使用授权声明}
+本人完全了解青岛大学有关保留、使用学位论文的规定，同意本人所撰写的学位论文的使用授权按照学校的管理规定处理。
+
+{\fontsize{13.88bp}{22bp}\selectfont\setlength{\parindent}{31bp}作为申请学位的条件之一，学校有权保留学位论文并向国家有关部\linebreak
+门或其指定机构送交论文的电子版和纸质版；有权将学位论文的全部或\linebreak
+部分内容编入有关数据库发表，并可以以电子、网络及其他数字媒体形\linebreak
+式公开出版；允许学校档案馆和图书馆保留学位论文的纸质版和电子版，\linebreak
+可以使用影印、缩印或扫描等复制手段保存和汇编学位论文；为教学和\linebreak
+科研目的，学校档案馆和图书馆可以将公开的学位论文作为资料在档案\linebreak
+馆、图书馆等场所或在校园网上供校内师生阅读、浏览。\par}
+
+{\CJKfamily{zhsong}\fontspec{SimSun}(保密的学位论文在解密后适用本授权)}
+\par\vspace{66bp}
+\qdusignature{学生}{31}
+\par\vspace{22bp}
+\qdusignature{导师}{31}
+\par\endgroup\clearpage
+% END MERGED: content/declaration.tex
+
+\qdufrontmatter
+\begin{qduabstract}{多智能体系统；网络拓扑；协同控制；论文模板}
+多智能体系统的协同行为依赖个体动力学、信息交互关系与控制目标的共同作用。本文以网络化协调问题为背景，介绍图论、矩阵分析与随机过程的基本工具，并说明不同信息条件下建立模型、描述目标和分析系统性质的常见步骤。论文通过示例展示问题定义、理论论证和数值验证的组织方式，讨论噪声与网络结构对分析过程的影响。示例仅用于演示论文写作和排版，不构成对特定模型的研究结论。
+\end{qduabstract}
+\begin{qduabstracten}{multi-agent systems; network topology; cooperative control; dissertation template}
+The cooperative behavior of multi-agent systems depends on individual dynamics, information exchange, and control objectives. Against the background of networked coordination, this thesis introduces basic tools from graph theory, matrix analysis, and stochastic processes, and outlines common steps for modeling, describing objectives, and analyzing system properties under different information conditions. Illustrative examples demonstrate how to organize problem formulation, theoretical arguments, and numerical verification, and discuss the roles of noise and network structure in the analysis. These examples illustrate academic writing and typesetting and do not constitute research results for a specific model.
+\end{qduabstracten}
+\setcounter{tocdepth}{1}
+\qdutableofcontents
+\ifQDUabbreviations
+\qduheading{缩略词对照表}
+\begin{longtable}{@{}p{.20\textwidth}p{.43\textwidth}p{.30\textwidth}@{}}
+\toprule 缩略词 & 英文全称 & 中文含义\\\midrule
+MAS & Multi-agent system & 多智能体系统\\
+\bottomrule\end{longtable}
+\qduheading{符号对照表}
+\begin{longtable}{@{}p{.30\textwidth}p{.63\textwidth}@{}}
+\toprule 符号 & 数学含义\\\midrule
+$G=(V,E)$ & 图、节点集合与边集合\\
+$A,L$ & 邻接矩阵与Laplacian矩阵\\
+\bottomrule\end{longtable}
+\fi
+\qdumainmatter
+\chapter{绪论}
+
+\section{研究背景与意义}
+
+多智能体系统由多个通过通信网络交换信息的动态个体组成。每个智能体利用自身及邻居信息调整状态，群体则通过局部交互实现协调运动、任务分配或信息融合。个体动力学、信息传递结构与群体行为之间的联系，是分布式协同控制的基本研究内容。一致性理论将这三类因素纳入网络化分析框架，为多运载体协调、编队控制及分布式估计等问题提供了基础\cite{introOlfati2007}。随着协调任务由共同状态趋同转向差异化协作，如何准确表达个体之间需要保持的关系，成为控制目标设计的重要环节。
+
+图\ref{c1:fig:network-overview}展示一种局部通信结构。
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,thick,font=\songti\fontsize{10.5bp}{14bp}\selectfont,
+ leader/.style={draw,rectangle,rounded corners=1pt,fill=gray!12,minimum width=2.1cm,minimum height=.75cm},
+ follower/.style={draw,ellipse,minimum width=2.1cm,minimum height=.75cm}]
+\node[leader] (l1) at (0,1.8) {领导者1};
+\node[leader] (l2) at (4,1.8) {领导者2};
+\node[leader] (l3) at (8,1.8) {领导者3};
+\node[follower] (f1) at (0,-.4) {跟随者1};
+\node[follower] (f2) at (4,-.4) {跟随者2};
+\node[follower] (f3) at (8,-.4) {跟随者3};
+\draw[<->,dashed] (l1) -- node[above,font=\songti\fontsize{9bp}{12bp}\selectfont]{内部交互} (l2);
+\draw[->] (l1) -- (f1); \draw[->] (l2) -- (f1);
+\draw[->] (l2) -- (f2); \draw[->] (l3) -- (f3);
+\draw[->] (f1) -- (f2); \draw[->] (f2) -- (f3);
+\end{tikzpicture}
+\caption{多领导者—跟随者局部通信结构示意图}
+\label{c1:fig:network-overview}
+\qdunote{依据第三、第五至第七章的多领导者模型绘制；虚线表示动态领导者模型中的群内交互。}
+\end{figure}
+
+\section{国内外研究现状}
+
+分布式协调研究通常从网络连接、信息可用性和个体动力学入手。对相关工作进行梳理时，应分别交代模型条件、所研究的目标及结论适用范围\cite{introOlfati2007}。
+
+\section{本文研究问题、研究内容与主要贡献}
+
+论文问题的表述应明确系统对象、可获得的信息与期望的协调行为，并区分建模假设、分析方法和实际应用条件。本节的文字仅说明组织方式。
+
+\section{技术路线与论文结构}
+
+研究过程可依次组织为基础知识、模型描述、理论分析与示例验证。各章之间通过统一符号和明确的假设建立联系。
+
+\chapter{预备知识与问题基础}
+
+\section{图论基础与网络拓扑}
+
+下面沿用以接收端为行的邻接矩阵约定。
+\begin{definition}[有向图与入邻居]\label{c2:def:digraph}\cite{introOlfati2007}
+设辅助有向图为${G}=({V},{E})$，其中${V}=\{1,\ldots,r\}$为节点集，${E}\subseteq{V}\times{V}$为有向边集。约定$(j,i)\in{E}$或$j\to i$表示节点$i$接收节点$j$的信息，入邻居集合为$\mathcal N_i^{\mathrm{in}}=\{j\in V:(j,i)\in E\}$，出邻居集合为$\mathcal N_i^{\mathrm{out}}=\{j\in V:(i,j)\in E\}$。邻接矩阵为$A=[a_{ij}]\in\mathbb{R}^{r\times r}$，其中非负权图满足$a_{ij}>0$当且仅当$(j,i)\in E$；有符号图以$a_{ij}\ne0$表示该边存在，不考虑自环时$a_{ii}=0$。
+\end{definition}
+\begin{definition}[非负权有向图的Laplacian矩阵]\label{c2:def:laplacian}\cite{introOlfati2007}
+若$a_{ij}\geq0$，则称${G}$为非负权有向图，其Laplacian矩阵定义为
+\begin{equation}\label{c2:pre:laplacian}
+{L}=D_{\mathrm{deg}}-{A},\qquad
+D_{\mathrm{deg}}=\operatorname{diag}\left(\sum_j a_{1j},\ldots,\sum_j a_{rj}\right).
+\end{equation}
+其中$D_{\mathrm{deg}}$为接收入度矩阵。由各行求和可得$L\mathbf{1}_r=0$。
+\end{definition}
+式\eqref{c2:pre:laplacian}表明该约定下的Laplacian矩阵各行之和为零。若某节点可以沿有向路径到达所有节点，则该图具有以该节点为根的有向生成树。
+
+
+\section{矩阵论与稳定性基础}
+
+对实对称矩阵$P$，若对所有非零向量$x$均有$x^{\mathrm T}Px>0$，则称$P$正定。正定二次型常用于度量系统状态与平衡点之间的偏差。
+\begin{lemma}[基本不等式]\label{ex:lemma}
+对任意实数$a,b$，有$2ab\leq a^2+b^2$。
+\end{lemma}
+\begin{proof}由$(a-b)^2\geq0$展开即可得到结论。\end{proof}
+
+
+\section{随机过程与随机分析基础}
+
+在概率空间$(\Omega,\mathcal F,\mathbb P)$上，随机变量$X$的期望记为$\mathbb E[X]$。若$\mathbb E[X^2]$有限，则称$X$具有有限二阶矩。
+
+\section{全文协调目标的分类与区别}
+
+协调目标应根据问题选择适当的误差变量。共同状态、群组关系和参考集合描述不同的目标，不能在缺少条件时相互替代。
+
+\section{时变增益、积分条件与二阶矩估计}
+
+时变增益的作用通常需要结合其积分性质分析。下面给出用于说明积分写法的例子：
+\begin{equation}\label{ex:integral}
+\int_0^T 1\,\mathrm dt=T.
+\end{equation}
+式\eqref{ex:integral}仅展示公式和交叉引用。
+
+\section{本章小结}
+
+本章介绍图、矩阵与随机分析的基本记号，为后续问题描述提供统一的表达方式。
+
+\chapter{主要内容1}
+
+\section{引言}
+
+一阶和二阶动力学分别涉及状态及速度等变量。分析协调问题时，应先明确可测信息和通信方向。
+
+\section{问题描述}\label{c3:sec:problem}
+
+考虑有限个标量状态$x_i$。作为简单示例，节点间的状态差可以写为
+\begin{equation}\label{ex:error}e_{ij}=x_i-x_j.\end{equation}
+该表达只定义误差，不预设系统的收敛性质。
+
+\section{主要结果}\label{c3:sec:results}
+
+\begin{assumption}[示例假设]\label{ex:assumption}设$a,b$为实数。\end{assumption}
+\begin{theorem}[平方和非负]\label{ex:theorem}在假设\ref{ex:assumption}下，有$a^2+b^2\geq0$。\end{theorem}
+\begin{proof}实数的平方均非负，相加即得结论。\end{proof}
+\begin{corollary}对于实数$a$，有$a^2\geq0$。\end{corollary}
+\begin{remark}定理\ref{ex:theorem}仅用于演示原有环境及其编号。\end{remark}
+
+\section{数值仿真}\label{c3:sec:numerical}
+
+数值说明应列出模型、参数、初始条件和可复现的计算方法。表\ref{ex:table}中的数据仅为格式示例。
+\begin{table}[htbp]\centering\caption{示例参数表}\label{ex:table}
+\begin{tabular}{cc}\toprule 参数 & 示例值\\\midrule $a$ & 1\\ $b$ & 2\\\bottomrule\end{tabular}\end{table}
+
+\section{本章小结}
+
+本章展示从问题描述到理论陈述和数值说明的基本组织方式，具体研究结论应由使用者另行提供。
+
+\chapter{主要内容2}\label{ec:chapter4}
+
+\section{引言}
+
+高阶系统的状态包含多个分量，协调关系的描述应与各分量的动力学相匹配。
+
+\section{问题描述}
+
+模型描述需要分别列出节点动力学、通信拓扑和期望的群组关系，并说明可获取的局部信息。
+
+\section{主要结果}
+
+主要结果宜先陈述假设，再给出结论及其证明。不同交互结构下的结论应分别说明适用条件。
+
+\section{数值仿真}
+
+数值示例可比较不同网络结构或初始条件下的系统响应；这里不保留原论文的实验数据。
+
+\section{本章小结}
+
+本章的示例强调高阶动力学与群组关系需要分别建模和验证。
+
+\chapter{主要内容3}\label{ecJ4:chapter}
+
+\section{引言}\label{ecJ4:auto-section-1}
+
+当网络中同时存在不同来源的扰动时，模型应区分各类噪声的作用通道及相关假设。
+
+\section{问题描述}\label{ecJ4:auto-section-2}\label{ecJ4:auto-section-2.1}\label{ecJ4:auto-section-2.2}\label{ecJ4:auto-section-2.3}
+
+二分协调问题需要明确节点间的合作或对抗关系，并定义与目标相对应的误差量。
+
+\section{主要结果}\label{ecJ4:auto-section-3}
+
+理论分析应逐项说明拓扑、增益和噪声条件。对于不同的网络结构，结论不应脱离其假设单独使用。
+
+\section{数值仿真}\label{ecJ4:auto-section-4}\label{ecJ4:auto-section-4.1}\label{ecJ4:auto-section-4.2}\label{ecJ4:auto-section-4.3}
+
+数值验证应说明噪声生成方法与统计次数，并以清晰的指标展示所关注的系统行为。
+
+\section{本章小结}\label{ecJ4:auto-section-5}
+
+本章说明复合扰动和多参考信号下的问题表述方式，具体结果由后续研究填写。
+
+\chapter{主要内容4}
+
+\section{引言}
+
+比例协调通过适当的状态变换描述个体之间的关系；比例参数的取值条件应在模型中说明。
+
+\section{问题描述}
+
+在给定信息方向与参考信号后，可定义各节点的变换状态，并据此构造适合问题的误差。
+
+\section{主要结果}
+
+分析比例包容问题时，应明确参考集合的定义及其变化方式，再陈述误差与该集合的关系。
+
+\section{数值仿真}
+
+仿真部分可报告参数选择、计算方法及误差指标，同时避免将单次轨迹误认为一般性证明。
+
+\section{本章小结}
+
+本章围绕比例变换与参考集合的表达给出写作示例，未保留原研究的结论与数据。
+
+\chapter{主要内容5}
+
+\section{引言}
+
+多维状态允许通过矩阵描述不同坐标间的缩放或耦合，相关矩阵的维数和性质需要明确。
+
+\section{问题描述}
+
+令$S\in\mathbb R^{d\times d}$、$x\in\mathbb R^d$，则变换状态为$Sx$。以下仅示范对齐公式：
+\begin{align}\label{ex:align}
+ y&=Sx,\\
+ e&=y-r.\notag
+\end{align}
+其中$r\in\mathbb R^d$为给定参考向量。
+
+\section{主要结果}
+
+矩阵形式的结论应检查维数相容性、矩阵乘法顺序及所需的可逆性或正定性条件。
+
+\section{数值仿真}
+
+展示多维结果时，可分别给出状态分量和选定误差范数，并说明其计算方式。
+
+\section{本章小结}
+
+本章示例说明矩阵表示与多维分析的写作组织，不涉及具体研究成果。
+
+\chapter{总结与展望}
+
+\section{总结}
+
+全文围绕网络化协调问题展示了背景、基础知识、问题描述与分析表达的组织方式。各例仅用于模板演示。
+
+\section{展望}
+
+后续工作可结合实际应用进一步明确模型边界、信息约束与验证方法，并对结论的适用条件进行审慎检验。
+\begin{thebibliography}{999}
+\bibitem{introOlfati2007} OLFATI-SABER R, FAX J A, MURRAY R M. Consensus and cooperation in networked multi-agent systems[J]. Proceedings of the IEEE, 2007, 95(1): 215--233. DOI: 10.1109/JPROC.2006.887293.
+\end{thebibliography}
+\qduappendix{示例附录}
+此处展示附录编号和公式格式。
+\begin{equation}\label{ex:appendix}1+1=2.\end{equation}
+\qduheading{攻读学位期间的研究成果}
+本页由使用者按实际情况填写；本地审阅版不包含个人成果记录。
+\qduheading{致谢}
+感谢在学习与研究过程中提供指导、交流与支持的师长和同仁。
+\end{document}
